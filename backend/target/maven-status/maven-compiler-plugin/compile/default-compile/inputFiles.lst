@@ -1,0 +1,14 @@
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\CropAdvisorApplication.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\dto\AuthResponse.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\dto\LoginRequest.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\controller\AuthController.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\repository\UserRepository.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\controller\PredictionController.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\repository\PredictionRepository.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\config\CorsConfig.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\dto\PredictionRequest.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\service\AiRecommendationService.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\entity\Prediction.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\entity\User.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\dto\RegisterRequest.java
+C:\Users\devaj\OneDrive\Desktop\AI Crop Advisor\backend\src\main\java\com\cropadvisor\service\UserService.java

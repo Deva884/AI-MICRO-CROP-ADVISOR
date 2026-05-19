@@ -1,0 +1,13 @@
+com\cropadvisor\entity\Prediction.class
+com\cropadvisor\entity\User.class
+com\cropadvisor\repository\PredictionRepository.class
+com\cropadvisor\repository\UserRepository.class
+com\cropadvisor\service\UserService.class
+com\cropadvisor\controller\PredictionController.class
+com\cropadvisor\controller\AuthController.class
+com\cropadvisor\service\AiRecommendationService.class
+com\cropadvisor\dto\LoginRequest.class
+com\cropadvisor\dto\PredictionRequest.class
+com\cropadvisor\dto\AuthResponse.class
+com\cropadvisor\dto\RegisterRequest.class
+com\cropadvisor\CropAdvisorApplication.class

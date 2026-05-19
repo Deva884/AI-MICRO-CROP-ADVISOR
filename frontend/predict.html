@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict - AI Crop Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🌱 AI Crop Advisor</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto" id="nav-right"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="glass-card">
+                    <h3 class="mb-4 text-center">Enter Micro-Climate Data</h3>
+                    <form id="predictForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Location/Region</label>
+                                <input type="text" class="form-control form-control-glass" id="location" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Soil Type</label>
+                                <select class="form-control form-control-glass" id="soilType" required>
+                                    <option value="Loamy">Loamy</option>
+                                    <option value="Clay">Clay</option>
+                                    <option value="Sandy">Sandy</option>
+                                    <option value="Black">Black</option>
+                                    <option value="Red">Red</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Temperature (°C)</label>
+                                <input type="number" step="0.1" class="form-control form-control-glass" id="temperature" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Humidity (%)</label>
+                                <input type="number" step="0.1" class="form-control form-control-glass" id="humidity" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Rainfall (mm)</label>
+                                <input type="number" step="0.1" class="form-control form-control-glass" id="rainfall" required>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">Soil Moisture (%)</label>
+                                <input type="number" step="0.1" class="form-control form-control-glass" id="soilMoisture" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100 btn-lg" id="predictBtn">
+                            Get Recommendation
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(!api.getUser()) {
+                window.location.href = 'login.html';
+            }
+        });
+
+        document.getElementById('predictForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('predictBtn');
+            btn.innerHTML = 'Analyzing...';
+            btn.disabled = true;
+
+            const data = {
+                location: document.getElementById('location').value,
+                soilType: document.getElementById('soilType').value,
+                temperature: parseFloat(document.getElementById('temperature').value),
+                humidity: parseFloat(document.getElementById('humidity').value),
+                rainfall: parseFloat(document.getElementById('rainfall').value),
+                soilMoisture: parseFloat(document.getElementById('soilMoisture').value)
+            };
+
+            try {
+                const res = await api.makePrediction(data);
+                console.log(res);
+                // Store result in sessionStorage to show on next page
+                sessionStorage.setItem('currentPrediction', JSON.stringify(res));
+                window.location.href = 'result.html';
+            } catch(err) {
+                showToast('Failed to generate prediction', 'danger');
+                btn.innerHTML = 'Get Recommendation';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

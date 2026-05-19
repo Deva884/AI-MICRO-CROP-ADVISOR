@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Crop Advisor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🌱 AI Crop Advisor</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto" id="nav-right"></ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row mb-4">
+            <div class="col-12 d-flex justify-content-between align-items-center">
+                <h2>Welcome, <span id="userName">Farmer</span>!</h2>
+                <a href="predict.html" class="btn btn-primary-custom">New Prediction</a>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h4 class="mb-4">Your Prediction History</h4>
+            <div class="table-responsive">
+                <table class="table table-glass">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Crop</th>
+                            <th>Est. Yield</th>
+                            <th>Risks (D/F/P)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr><td colspan="5" class="text-center">Loading history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = api.getUser();
+            if(!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('userName').textContent = user.fullName;
+
+            try {
+                const history = await api.getHistory();
+                const tbody = document.getElementById('historyTableBody');
+                
+                if(history.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center">No predictions found.</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = '';
+                history.forEach(item => {
+                    const date = new Date(item.createdAt).toLocaleDateString();
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${date}</td>
+                            <td>${item.location}</td>
+                            <td class="text-warning fw-bold">${item.recommendedCrop}</td>
+                            <td>${item.predictedYield}</td>
+                            <td>${item.droughtRisk} / ${item.floodRisk} / ${item.pestRisk}</td>
+                        </tr>
+                    `;
+                });
+            } catch(e) {
+                showToast('Failed to load history', 'danger');
+            }
+        });
+    </script>
+</body>
+</html>
